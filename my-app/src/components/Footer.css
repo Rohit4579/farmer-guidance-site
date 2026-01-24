@@ -1,0 +1,88 @@
+/* Footer Styles */
+.footer {
+  background: #020617; /* Same as sidebar */
+  color: #ffffff;
+  padding: 60px 20px 35px;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 50px; /* important for sticky footer */
+}
+
+/* Grid Layout */
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* Brand Section */
+.footer-logo {
+  font-size: 22px;
+  font-weight: 900;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.footer-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  max-width: 360px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Section Title */
+.footer-section h4 {
+  font-size: 16px;
+  margin-bottom: 12px;
+  font-weight: 900;
+  color: #ffffff;
+}
+
+/* Link List */
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+  color: #22c55e; /* Same as sidebar active */
+}
+
+/* Contact Info */
+.footer-section p {
+  margin: 6px 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  margin-top: 35px;
+  font-size: 13px;
+  opacity: 0.9;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 18px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+}

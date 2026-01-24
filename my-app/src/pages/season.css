@@ -1,0 +1,693 @@
+/* =====================================================
+   SEASON STYLES (Kharif + Rabi)
+===================================================== */
+
+/* ===========================
+   COMMON STYLES FOR BOTH
+=========================== */
+
+/* Season header */
+.season-header {
+  padding: 24px 0 16px;
+}
+
+.season-header h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #1f4b2f;
+  margin-bottom: 6px;
+}
+
+.season-header p {
+  color: #475569;
+  font-size: 1.05rem;
+}
+
+/* Search + Filter */
+.search-filter {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin: 20px 0 22px;
+}
+
+.search-filter input,
+.search-filter select {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  font-size: 15px;
+}
+
+.search-filter input {
+  flex: 1;
+}
+
+.search-filter select {
+  background-color: #fff;
+}
+
+/* Crop grid */
+.crop-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  padding-bottom: 30px;
+}
+
+/* Crop card */
+.crop-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 22px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e5e7eb;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.crop-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.12);
+}
+
+.crop-img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.crop-content {
+  padding: 16px;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.guidance-list {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  color: #334155;
+}
+
+.guidance-list li {
+  margin-bottom: 8px;
+}
+
+/* ===========================
+   KHARIF THEME
+=========================== */
+
+.kharif-theme {
+  background: linear-gradient(120deg, #e8f7f2 0%, #ffffff 60%);
+}
+
+.kharif-theme .season-header h1 {
+  color: #1f6f4f;
+}
+
+.kharif-theme .badge {
+  background-color: #22c55e;
+  color: #064e3b;
+}
+
+/* ===========================
+   RABI THEME
+=========================== */
+
+.rabi-theme {
+  background: linear-gradient(120deg, #f3f6ff 0%, #ffffff 60%);
+}
+
+.rabi-theme .season-header h1 {
+  color: #1f3a6f;
+}
+
+.rabi-theme .badge {
+  background-color: #0ea5e9;
+  color: #0b3d5d;
+}
+
+/* ===========================
+   RESPONSIVE STYLES
+=========================== */
+
+@media (max-width: 1024px) {
+  .search-filter {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-filter select {
+    width: 100%;
+  }
+}
+
+/* ===========================
+   MOBILE OPTIMIZATION
+=========================== */
+
+@media (max-width: 768px) {
+  .main-content {
+    padding: 20px;
+  }
+
+  .season-header h1 {
+    font-size: 2rem;
+  }
+
+  .crop-img {
+    height: 160px;
+  }
+
+  .crop-card {
+    border-radius: 16px;
+  }
+}
+
+/* Landscape mobile */
+@media (max-width: 480px) {
+  .search-filter {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .crop-container {
+    grid-template-columns: 1fr;
+  }
+
+  .season-header h1 {
+    font-size: 1.8rem;
+  }
+}
+
+/* ===========================
+   MODAL STYLES
+=========================== */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 22px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 520px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  border: none;
+  background: #ef4444;
+  color: #fff;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+}
+
+.modal-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.modal-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 12px;
+  background: #22c55e;
+  color: #064e3b;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+/* ===========================
+   COLOR CODED BADGES
+=========================== */
+
+.badge-food {
+  background: #22c55e;
+  color: #064e3b;
+}
+
+.badge-cash {
+  background: #f59e0b;
+  color: #78350f;
+}
+
+.badge-oil {
+  background: #0ea5e9;
+  color: #0b3d5d;
+}
+
+.badge-vegetable {
+  background: #a3e635;
+  color: #365314;
+}
+
+.badge-fodder {
+  background: #60a5fa;
+  color: #1e3a8a;
+}
+
+/* Compare button */
+.compare-btn {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #22c55e;
+  color: #fff;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+/* Compare table */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+}
+
+.compare-table th,
+.compare-table td {
+  border: 1px solid #e5e7eb;
+  padding: 10px;
+  text-align: left;
+}
+
+/* Compare checkbox */
+.compare-row {
+  margin: 10px 0;
+}
+
+.lang-select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Crop Stats */
+.crop-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+  color: #334155;
+  font-weight: 600;
+}
+
+.compare-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.compare-btn {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border: none;
+  background-color: #22c55e;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 22px;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 700px;
+}
+
+.modal-content table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.modal-content th,
+.modal-content td {
+  border: 1px solid #e5e7eb;
+  padding: 10px;
+  text-align: center;
+}
+
+.close-btn {
+  margin-top: 12px;
+  padding: 10px 16px;
+  border: none;
+  background: #0ea5e9;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* =====================================================
+   WEATHER PAGE
+===================================================== */
+
+.weather-page {
+  padding: 32px;
+  max-width: 900px;
+  margin: auto;
+}
+
+/* Language switch */
+.lang-switch {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.lang-switch button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Title */
+.weather-page h1 {
+  font-size: 2rem;
+  color: #14532d;
+}
+
+.weather-page p {
+  color: #475569;
+}
+
+/* =====================================================
+   SEARCH BOX
+===================================================== */
+
+.weather-box {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+  background: white;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+}
+
+.weather-box input {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid #d1d5db;
+}
+
+.weather-box button {
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border: none;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* =====================================================
+   WEATHER CARD
+===================================================== */
+
+.weather-details {
+  background: white;
+  padding: 24px;
+  border-radius: 20px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+}
+
+/* Weather main */
+.weather-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.weather-icon {
+  width: 64px;
+  height: 64px;
+}
+
+.temp {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #14532d;
+}
+
+.condition {
+  color: #475569;
+}
+
+/* =====================================================
+   ALERTS
+===================================================== */
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin: 16px 0;
+  font-weight: 600;
+}
+
+.alert.red {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.alert.yellow {
+  background: #fef9c3;
+  color: #854d0e;
+}
+
+.alert.green {
+  background: #dcfce7;
+  color: #065f46;
+}
+
+/* =====================================================
+   INDICATORS
+===================================================== */
+
+.indicators {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.indicator-card {
+  background: #f0fdf4;
+  padding: 16px;
+  border-radius: 14px;
+  text-align: center;
+  color: #065f46;
+}
+
+.indicator-card strong {
+  display: block;
+  font-size: 1.2rem;
+  margin-top: 6px;
+}
+
+/* =====================================================
+   FORECAST LIST
+===================================================== */
+
+.weather-details ul {
+  list-style: none;
+  padding: 0;
+}
+
+.weather-details li {
+  background: #f0fdf4;
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 640px) {
+  .weather-box {
+    flex-direction: column;
+  }
+
+  .indicators {
+    grid-template-columns: 1fr;
+  }
+
+  .weather-main {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+
+
+
+/* ===============================
+   GOVERNMENT SCHEMES PAGE
+================================ */
+
+.schemes-page {
+  padding: 32px;
+  background-color: #f8fafc;
+  min-height: 100vh;
+}
+
+/* Header */
+.schemes-header {
+  max-width: 900px;
+  margin-bottom: 32px;
+}
+
+.schemes-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #064e3b;
+  margin-bottom: 8px;
+}
+
+.schemes-header p {
+  font-size: 15px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* Loading & Error */
+.loading {
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.error {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+/* Grid */
+.schemes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+/* Card */
+.scheme-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.scheme-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 28px rgba(0, 0, 0, 0.1);
+}
+
+.scheme-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #14532d;
+  margin-bottom: 8px;
+}
+
+.scheme-card p {
+  font-size: 14px;
+  color: #475569;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+/* Button */
+.scheme-btn {
+  background-color: #22c55e;
+  color: #064e3b;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.scheme-btn:hover {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .schemes-page {
+    padding: 20px;
+  }
+
+  .schemes-header h1 {
+    font-size: 1.6rem;
+  }
+}
+

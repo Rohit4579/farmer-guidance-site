@@ -1,0 +1,253 @@
+/* =====================================================
+   HOME PAGE (PROFESSIONAL)
+===================================================== */
+
+.home-container {
+  width: 100%;
+  background: #f5f9f6;
+}
+
+/* =====================================================
+   HERO SECTION (DETACHED FROM SIDEBAR)
+===================================================== */
+
+.hero-bg {
+  position: relative;
+  height: 85vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🔥 Animated image layer (NOT layout container) */
+.hero-bg::before {
+  content: "";
+  position: absolute;
+  inset: -8%;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  animation: heroParallax 40s ease-in-out infinite;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Dark cinematic overlay */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.45),
+    rgba(0, 0, 0, 0.75)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  z-index: 2;
+}
+
+/* =====================================================
+   HERO TEXT (PURE WHITE)
+===================================================== */
+
+.hero-text {
+  max-width: 760px;
+  text-align: center;
+  animation: heroFadeUp 1.2s ease forwards;
+
+  background: rgba(0, 0, 0, 0.3);
+  padding: 40px 48px;
+  border-radius: 22px;
+  backdrop-filter: blur(4px);
+}
+
+.hero-text h1 {
+  font-size: 3.2rem;
+  font-weight: 800;
+  margin-bottom: 22px;
+  letter-spacing: 0.6px;
+
+  color: #ffffff !important;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+}
+
+.hero-text p {
+  font-size: 1.15rem;
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 5px 18px rgba(0, 0, 0, 0.6);
+}
+
+/* =====================================================
+   IMAGE ANIMATION (PROFESSIONAL PARALLAX)
+===================================================== */
+
+@keyframes heroParallax {
+  0% {
+    transform: scale(1.05) translateY(0);
+  }
+  25% {
+    transform: scale(1.08) translateY(-1.5%);
+  }
+  50% {
+    transform: scale(1.1) translateY(-3%);
+  }
+  75% {
+    transform: scale(1.08) translateY(-1.5%);
+  }
+  100% {
+    transform: scale(1.05) translateY(0);
+  }
+}
+
+/* Text entrance */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================================
+   SERVICES SECTION
+===================================================== */
+
+.services {
+  padding: 100px 80px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #2f5d3a;
+  margin-bottom: 60px;
+  position: relative;
+}
+
+.services h2::after {
+  content: "";
+  display: block;
+  width: 90px;
+  height: 4px;
+  background: #22c55e;
+  margin: 16px auto 0;
+  border-radius: 4px;
+}
+
+/* =====================================================
+   SERVICE CARDS
+===================================================== */
+
+.service-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: linear-gradient(180deg, #f8fdf9, #ffffff);
+  padding: 40px 30px;
+  border-radius: 18px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.08);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at top,
+    rgba(34, 197, 94, 0.18),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 30px 65px rgba(0, 0, 0, 0.13);
+}
+
+.card:hover::before {
+  opacity: 1;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: #2f8f46;
+}
+
+.card p {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.75;
+}
+
+/* =====================================================
+   RESPONSIVE (NO SIDEBAR IMPACT)
+===================================================== */
+
+@media (max-width: 1024px) {
+  .hero-text h1 {
+    font-size: 2.6rem;
+  }
+
+  .services {
+    padding: 80px 50px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-bg {
+    height: 70vh;
+  }
+
+  .hero-bg::before {
+    animation: none; /* mobile performance */
+  }
+
+  .hero-text {
+    padding: 28px;
+  }
+
+  .hero-text h1 {
+    font-size: 2.1rem;
+  }
+
+  .hero-text p {
+    font-size: 1rem;
+  }
+
+  .services {
+    padding: 70px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-text h1 {
+    font-size: 1.85rem;
+  }
+
+  .services h2 {
+    font-size: 2rem;
+  }
+}

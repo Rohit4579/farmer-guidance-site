@@ -1,0 +1,377 @@
+/* =====================================================
+   GLOBAL RESET & BASE
+==================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #f5f9f6;
+  color: #1f2937;
+  line-height: 1.6;
+}
+
+/* Remove bullets, outlines, focus rings, tap highlights */
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+button,
+select,
+a {
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* =====================================================
+   APP LAYOUT
+==================================================== */
+.app-layout {
+  display: flex;
+  height: calc(100vh - 72px);
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  padding: 48px;
+  overflow-y: auto;
+  background: linear-gradient(120deg, #f2fbf5, #ffffff);
+}
+
+/* =====================================================
+   NAVBAR (DESKTOP)
+==================================================== */
+.navbar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 32px;
+  background: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+/* Logo */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.navbar-logo::before,
+.navbar-logo::after {
+  content: none !important;
+}
+
+.logo-img {
+  width: 40px;
+  height: 40px;
+  display: block;
+}
+
+.navbar-logo h1 {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #2f5d3a;
+  white-space: nowrap;
+}
+
+/* Desktop nav links */
+.nav-links {
+  display: flex;
+  gap: 32px;
+  margin-left: auto;
+  align-items: center;
+}
+
+.nav-links a {
+  font-weight: 600;
+  color: #334155;
+}
+
+.logout-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lang-select {
+  margin-left: 16px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+}
+
+/* =====================================================
+   SIDEBAR (DESKTOP)
+==================================================== */
+.sidebar {
+  width: 260px;
+  min-height: 100vh;
+  background: #020617;
+  border-right: 1px solid #1e293b;
+  padding: 32px 18px;
+  overflow-y: auto;
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Section titles */
+.sidebar-title {
+  margin: 28px 0 14px;
+  padding-left: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Sidebar links */
+.sidebar .nav-link {
+  display: block;
+  padding: 12px 16px;
+  margin-bottom: 6px;
+  border-radius: 10px;
+  color: #e5e7eb;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.sidebar .nav-link:hover {
+  background: #1e293b;
+  transform: translateX(4px);
+}
+
+.sidebar .nav-link.active {
+  background: #22c55e;
+  color: #064e3b;
+  font-weight: 700;
+}
+
+/* =====================================================
+   HAMBURGER (MOBILE ONLY)
+==================================================== */
+.hamburger {
+  display: none;
+  width: 42px;
+  height: 42px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.hamburger span,
+.hamburger span::before,
+.hamburger span::after {
+  width: 22px;
+  height: 2px;
+  background: #111827;
+  display: block;
+  position: relative;
+}
+
+.hamburger span::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+}
+
+.hamburger span::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+}
+
+/* =====================================================
+   MOBILE STYLES
+==================================================== */
+@media (max-width: 768px) {
+
+  /* Navbar */
+  .navbar {
+    padding: 12px 18px;
+  }
+
+  .hamburger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Hide desktop-only elements */
+  .nav-links,
+  .lang-select {
+    display: none !important;
+  }
+
+  /* Sidebar off-canvas */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -280px;
+    width: 280px;
+    height: 100vh;
+    padding: 24px 16px;
+    z-index: 300;
+    transition: left 0.3s ease;
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  /* Bottom navigation */
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 58px;
+    width: 100%;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 400;
+  }
+
+  .mobile-nav-btn {
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .mobile-lang-select {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid #d1d5db;
+    background: #fff;
+  }
+
+  .main-content {
+    padding: 18px;
+    padding-bottom: 80px;
+  }
+}
+
+/* Sidebar close button */
+.sidebar-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  margin-bottom: 12px;
+  border-radius: 50%;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.sidebar-close:hover {
+  background: #334155;
+}
+
+@media (min-width: 769px) {
+  .sidebar-close {
+    display: none;
+  }
+}
+
+/* ===============================
+   FORCE MOBILE BOTTOM NAV RULES
+================================ */
+
+/* Desktop: completely remove bottom nav */
+@media (min-width: 769px) {
+  .mobile-bottom-nav {
+    display: none !important;
+    visibility: hidden;
+    height: 0;
+    pointer-events: none;
+  }
+}
+
+/* Mobile only */
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    display: flex !important;
+    visibility: visible;
+    height: 58px;
+  }
+}
+
+/* =====================================================
+   MOBILE BOTTOM NAV – STABILITY FIX
+===================================================== */
+
+/* Prevent browser focus scroll jump */
+.mobile-nav-btn {
+  scroll-margin-bottom: 100px;
+}
+
+/* Lock bottom nav to viewport */
+@media (max-width: 768px) {
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding-bottom: env(safe-area-inset-bottom);
+    will-change: transform;
+    backface-visibility: hidden;
+    transform: translateZ(0);
+  }
+}
+
+/* Stop content scrolling under bottom nav */
+@media (max-width: 768px) {
+  .main-content {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Disable browser smooth scroll on mobile taps */
+@media (max-width: 768px) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Prevent accidental sidebar + bottom nav overlap */
+@media (max-width: 768px) {
+  .sidebar {
+    bottom: 0;
+  }
+}
