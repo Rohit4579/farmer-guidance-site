@@ -62,7 +62,7 @@ function Kharif() {
     {
       name: t("bajra"),
       tips: [t("hot_climate"), t("low_water")],
-      img: "Barley.jpeg",
+      img: "/Barley.jpeg",
       type: "food",
       badge: t("drought_crop"),
       yield: 1.8,
@@ -89,7 +89,7 @@ function Kharif() {
     {
       name: t("til"),
       tips: [t("warm_climate"), t("low_water")],
-      img: "Til.jpeg",
+      img: "/Til.jpeg",
       type: "oil",
       badge: t("oil_crop"),
       yield: 1.2,

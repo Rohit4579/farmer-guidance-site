@@ -18,6 +18,7 @@ function Rabi() {
       name: t("barley"),
       tips: [t("cool_weather"), t("low_water"), t("sandy_loam_soil")],
       img: "/Barley.jpeg",
+      type: "food",
       badge: t("food_crop"),
       yield: 4.0,
       waterPercent: 55,
@@ -34,7 +35,7 @@ function Rabi() {
     {
       name: t("gram"),
       tips: [t("cool_dry_weather"), t("low_water"), t("loamy_soil")],
-      img: "https://images.unsplash.com/photo-1589923188900-6c3e4e7b0d5a?auto=format&fit=crop&w=800&q=60",
+      img: "/Gram.jpeg",
       type: "food",
       badge: t("pulses"),
       yield: 1.8,
@@ -43,7 +44,7 @@ function Rabi() {
     {
       name: t("peas"),
       tips: [t("cool_weather"), t("moderate_water"), t("fertile_soil")],
-      img: "/matar.jpeg",
+      img: "/Matar.jpeg",
       type: "food",
       badge: t("pulses"),
       yield: 2.2,
@@ -52,7 +53,7 @@ function Rabi() {
     {
       name: t("lentils"),
       tips: [t("cool_climate"), t("low_water"), t("well_drained_soil")],
-      img: "/lentils.jpeg",
+      img: "/Lentils.jpeg",
       type: "food",
       badge: t("pulses"),
       yield: 1.6,
@@ -80,7 +81,7 @@ function Rabi() {
       name: t("potato"),
       tips: [t("cool_climate"), t("high_water"), t("loamy_soil")],
       img: "/Potato.jpeg",
-      type: "food",
+      type: "vegetable",
       badge: t("vegetable"),
       yield: 7.0,
       waterPercent: 85,

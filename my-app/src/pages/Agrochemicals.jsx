@@ -1,7 +1,7 @@
 import "./Agrochemicals.css";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import fallbackImg from "../assets/urea.jpg"; // keep this only if urea.jpg exists
+import fallbackImg from "../assets/urea.jpg"; // ✅ Vite-safe asset import
 
 const content = {
   en: {
@@ -81,7 +81,6 @@ const content = {
     ]
   },
 
-  // hi and mr are same - using fallbackImg
   hi: {
     title: "🧪 कृषि रसायन (औषधी)",
     subtitle: "वैज्ञानिक फसल संरक्षण और पोषण समाधान",
@@ -89,14 +88,7 @@ const content = {
     viewDetails: "विवरण देखें",
     close: "बंद करें",
     sections: ["उर्वरक", "कीटनाशक", "पोषक तत्व"],
-    data: [
-      { id: 1, section: "उर्वरक", name: "यूरेया", img: fallbackImg, short: "उच्च नाइट्रोजन उर्वरक", crops: "गेहूं, धान, मक्का, गन्ना", dosage: "45–50 kg प्रति एकड़", application: "ब्रॉडकास्टिंग या फर्टिगेशन", benefits: "पत्तियों की वृद्धि, पत्तियों का रंग बेहतर, उत्पादन बढ़ता है" },
-      { id: 2, section: "उर्वरक", name: "DAP", img: fallbackImg, short: "नाइट्रोजन + फॉस्फोरस", crops: "दालें, तिलहन, अनाज", dosage: "40–50 kg प्रति एकड़", application: "बेसल एप्लिकेशन", benefits: "मजबूत जड़ विकास और प्रारंभिक वृद्धि" },
-      { id: 3, section: "उर्वरक", name: "पोटाश (MOP)", img: fallbackImg, short: "फसल प्रतिरोध बढ़ाता है", crops: "फल, सब्जियाँ, कपास", dosage: "20–25 kg प्रति एकड़", application: "मिट्टी में मिलाकर", benefits: "फल का आकार, रंग और रोग प्रतिरोध बढ़ाता है" },
-      { id: 4, section: "कीटनाशक", name: "इनसेक्टिसाइड", img: fallbackImg, short: "कीड़ों को नियंत्रित करता है", crops: "कपास, सब्जियाँ, दालें", dosage: "2–3 ml प्रति लीटर", application: "पत्तियों पर छिड़काव", benefits: "एफिड्स, बोरर्स, केटरपिलर नियंत्रित करता है" },
-      { id: 5, section: "कीटनाशक", name: "फंगसाइड", img: fallbackImg, short: "फंगल रोग नियंत्रित करता है", crops: "धान, गेहूं, सब्जियाँ", dosage: "1.5–2 g प्रति लीटर", application: "पत्तियों पर छिड़काव", benefits: "ब्लाइट, रस्ट, मिल्ड्यू से बचाता है" },
-      { id: 6, section: "पोषक तत्व", name: "माइक्रोन्यूट्रिएंट मिक्स", img: fallbackImg, short: "उत्पादन और गुणवत्ता बढ़ाता है", crops: "सभी फसलें", dosage: "5–10 g प्रति लीटर", application: "पत्तियों पर छिड़काव", benefits: "पोषक तत्व की कमी रोकता है, फसल स्वास्थ्य बेहतर" }
-    ]
+    data: []
   },
 
   mr: {
@@ -106,20 +98,15 @@ const content = {
     viewDetails: "तपशील पहा",
     close: "बंद करा",
     sections: ["खते", "कीटकनाशक", "पोषक घटक"],
-    data: [
-      { id: 1, section: "खते", name: "युरिया", img: fallbackImg, short: "उच्च नायट्रोजन खत", crops: "गहू, तांदूळ, मक्याचे, ऊस", dosage: "45–50 kg प्रति एकर", application: "ब्रॉडकास्टिंग किंवा फर्टिगेशन", benefits: "पर्ण वाढ, पानांचा रंग सुधारतो, उत्पादन वाढते" },
-      { id: 2, section: "खते", name: "DAP", img: fallbackImg, short: "नायट्रोजन + फॉस्फोरस", crops: "डाळी, तेलबिया, धान्य", dosage: "40–50 kg प्रति एकर", application: "बेसल अनुप्रयोग", benefits: "मजबूत मुळे आणि प्रारंभिक वाढ" },
-      { id: 3, section: "खते", name: "पोटॅश (MOP)", img: fallbackImg, short: "पिक प्रतिकारशक्ती वाढवते", crops: "फळे, भाज्या, कापूस", dosage: "20–25 kg प्रति एकर", application: "मातीमध्ये वापर", benefits: "फळाचा आकार, रंग आणि रोग प्रतिकार वाढवतो" },
-      { id: 4, section: "कीटकनाशक", name: "इन्सेक्टिसाईड", img: fallbackImg, short: "कीड नियंत्रण", crops: "कापूस, भाज्या, डाळी", dosage: "2–3 ml प्रति लिटर", application: "पानांवर फवारणी", benefits: "एफिड्स, बोरर्स, केटरपिलर नियंत्रित करतो" },
-      { id: 5, section: "कीटकनाशक", name: "फंगसाईड", img: fallbackImg, short: "बुरशीजन्य रोग नियंत्रण", crops: "तांदूळ, गहू, भाज्या", dosage: "1.5–2 g प्रति लिटर", application: "पानांवर फवारणी", benefits: "ब्लाइट, रस्ट, मिल्ड्यू पासून संरक्षण" },
-      { id: 6, section: "पोषक घटक", name: "मायक्रोन्यूट्रिएंट मिक्स", img: fallbackImg, short: "उत्पादन आणि गुणवत्ता सुधारतो", crops: "सर्व पिके", dosage: "5–10 g प्रति लिटर", application: "पानांवर फवारणी", benefits: "पोषक कमतरता टाळते, पिक आरोग्य सुधारते" }
-    ]
+    data: []
   }
 };
 
 function Agrochemicals() {
   const { i18n } = useTranslation();
-  const lang = i18n.language;
+
+  // ✅ Safe language fallback
+  const lang = content[i18n.language] ? i18n.language : "en";
 
   const [search, setSearch] = useState("");
   const [activeItem, setActiveItem] = useState(null);
@@ -152,7 +139,10 @@ function Agrochemicals() {
                   <img
                     src={item.img}
                     alt={item.name}
-                    onError={(e) => (e.target.src = fallbackImg)}
+                    onError={(e) => {
+                      e.target.onerror = null; // ✅ prevents loop
+                      e.target.src = fallbackImg;
+                    }}
                   />
                   <h3>{item.name}</h3>
                   <p>{item.short}</p>
@@ -172,30 +162,10 @@ function Agrochemicals() {
             <h2>{activeItem.name}</h2>
 
             <ul>
-              <li>
-                <strong>
-                  {lang === "en" ? "Crops" : lang === "hi" ? "फसलें" : "पिके"}:
-                </strong>{" "}
-                {activeItem.crops}
-              </li>
-              <li>
-                <strong>
-                  {lang === "en" ? "Dosage" : lang === "hi" ? "खुराक" : "डोस"}:
-                </strong>{" "}
-                {activeItem.dosage}
-              </li>
-              <li>
-                <strong>
-                  {lang === "en" ? "Application" : lang === "hi" ? "प्रयोग" : "वापर"}:
-                </strong>{" "}
-                {activeItem.application}
-              </li>
-              <li>
-                <strong>
-                  {lang === "en" ? "Benefits" : lang === "hi" ? "लाभ" : "फायदे"}:
-                </strong>{" "}
-                {activeItem.benefits}
-              </li>
+              <li><strong>Crops:</strong> {activeItem.crops}</li>
+              <li><strong>Dosage:</strong> {activeItem.dosage}</li>
+              <li><strong>Application:</strong> {activeItem.application}</li>
+              <li><strong>Benefits:</strong> {activeItem.benefits}</li>
             </ul>
 
             <button className="close-btn" onClick={() => setActiveItem(null)}>
