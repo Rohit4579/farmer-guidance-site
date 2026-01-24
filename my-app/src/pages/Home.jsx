@@ -1,14 +1,23 @@
 import "./Home.css";
 import farmerImg from "../assets/farmer.jpg";
 import { useTranslation } from "react-i18next";
+import { useEffect, useState } from "react";
 
 import Contact from "../components/Contact";
 
 function Home() {
   const { t } = useTranslation();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   return (
-    <div className="home-container">
+    <div className={`home-container ${scrolled ? "scrolled" : ""}`}>
       {/* HERO */}
       <section
         className="hero-bg"

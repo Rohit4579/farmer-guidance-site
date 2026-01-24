@@ -19,19 +19,19 @@ function Footer() {
           <h4>{t("footer_links")}</h4>
           <ul>
             <li>
-              <Link to="/home">{t("nav_home")}</Link>
+              <Link to="/home">{t("home")}</Link>
             </li>
             <li>
-              <Link to="/about">{t("nav_about")}</Link>
+              <Link to="/about">{t("about")}</Link>
             </li>
             <li>
-              <Link to="/weather">{t("nav_weather")}</Link>
+              <Link to="/weather">{t("weather")}</Link>
             </li>
             <li>
-              <Link to="/market-prices">{t("nav_market")}</Link>
+              <Link to="/market-prices">{t("market")}</Link>
             </li>
             <li>
-              <Link to="/schemes">{t("nav_schemes")}</Link>
+              <Link to="/schemes">{t("schemes")}</Link>
             </li>
           </ul>
         </div>
@@ -55,7 +55,9 @@ function Footer() {
       </div>
 
       <div className="footer-bottom">
-        © {new Date().getFullYear()} Farmer Guidance. {t("footer_rights")}
+        <div className="footer-marquee">
+          © {new Date().getFullYear()} Farmer Guidance. {t("footer_rights")}
+        </div>
       </div>
     </footer>
   );
