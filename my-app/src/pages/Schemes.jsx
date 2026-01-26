@@ -43,6 +43,12 @@ const translations = {
     houses_sanctioned: "Houses Sanctioned",
     central_assistance: "Central Assistance (Rs in Crores)",
     variety: "Variety",
+
+    // OFFICIAL YOJANA SECTION
+    official_section_title: "Official Government Yojana Portals",
+    official_section_desc:
+      "Verified government websites for detailed and authentic information",
+    visit_official: "Visit Official Website →",
   },
 
   hi: {
@@ -76,6 +82,12 @@ const translations = {
     houses_sanctioned: "अनुमोदित घर",
     central_assistance: "केंद्रीय सहायता (₹ करोड़ में)",
     variety: "प्रजाति",
+
+    // OFFICIAL YOJANA SECTION
+    official_section_title: "आधिकारिक सरकारी योजना पोर्टल",
+    official_section_desc:
+      "विस्तृत और प्रामाणिक जानकारी के लिए सत्यापित सरकारी वेबसाइट",
+    visit_official: "आधिकारिक वेबसाइट देखें →",
   },
 
   mr: {
@@ -109,8 +121,43 @@ const translations = {
     houses_sanctioned: "अनुमोदित घरे",
     central_assistance: "केंद्रीय मदत (₹ कोटीत)",
     variety: "प्रकार",
+
+    // OFFICIAL YOJANA SECTION
+    official_section_title: "अधिकृत सरकारी योजना पोर्टल",
+    official_section_desc:
+      "सविस्तर आणि विश्वसनीय माहितीसाठी अधिकृत सरकारी वेबसाइट्स",
+    visit_official: "अधिकृत वेबसाइटला भेट द्या →",
   },
 };
+
+const base = import.meta.env.BASE_URL;
+
+const officialSchemes = [
+  {
+    name: "Pradhan Mantri Awas Yojana – Urban",
+    image: `${base}images/pmay.png`,
+    link: "https://pmaymis.gov.in/",
+    ministry: "Ministry of Housing and Urban Affairs",
+  },
+  {
+    name: "Pradhan Mantri Kisan Samman Nidhi",
+    image: `${base}images/pmkisan.png`,
+    link: "https://pmkisan.gov.in/",
+    ministry: "Ministry of Agriculture & Farmers Welfare",
+  },
+  {
+    name: "Pradhan Mantri Fasal Bima Yojana",
+    image: `${base}images/pmfby.png`,
+    link: "https://pmfby.gov.in/",
+    ministry: "Ministry of Agriculture & Farmers Welfare",
+  },
+  {
+    name: "Soil Health Card Scheme",
+    image: `${base}images/soil.png`,
+    link: "https://soilhealth.dac.gov.in/",
+    ministry: "Department of Agriculture",
+  },
+];
 
 function Schemes() {
   const { i18n } = useTranslation();
@@ -202,12 +249,12 @@ function Schemes() {
                 format: "json",
                 limit: 50,
               },
-            }
+            },
           );
 
           const records = res.data.records || [];
           return records.map(ds.mapper);
-        })
+        }),
       );
 
       const merged = results.flat();
@@ -261,7 +308,7 @@ function Schemes() {
     schemes.forEach((s) => {
       if (s.scheme.includes(t("msp_crops"))) {
         const price = Number(
-          (s.details.find((d) => d.startsWith("2023-24")) || "").split("₹")[1]
+          (s.details.find((d) => d.startsWith("2023-24")) || "").split("₹")[1],
         );
         if (!isNaN(price)) {
           data.push({
@@ -361,7 +408,10 @@ function Schemes() {
                   <li key={i}>{d}</li>
                 ))}
               </ul>
-              <button className="scheme-btn" onClick={() => setOpenCard(scheme)}>
+              <button
+                className="scheme-btn"
+                onClick={() => setOpenCard(scheme)}
+              >
                 {t("view_details")}
               </button>
             </div>
@@ -412,6 +462,34 @@ function Schemes() {
           </div>
         </div>
       )}
+
+      {/* -------- OFFICIAL YOJANA LINKS SECTION -------- */}
+      <section className="official-schemes">
+        <h2>{t("official_section_title")}</h2>
+        <p className="official-desc">{t("official_section_desc")}</p>
+
+        <div className="official-grid">
+          {officialSchemes.map((s, i) => (
+            <div
+              className="official-card"
+              key={i}
+              style={{ "--delay": `${i * 0.12}s` }}
+            >
+              <img src={s.image} alt={s.name} />
+              <h3>{s.name}</h3>
+              <p className="ministry">{s.ministry}</p>
+              <a
+                href={s.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="official-link"
+              >
+                {t("visit_official")}
+              </a>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

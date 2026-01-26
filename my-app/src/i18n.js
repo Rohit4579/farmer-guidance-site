@@ -171,7 +171,8 @@ const resources = {
 
       // CONTACT PAGE
       contact_title: "Contact Us",
-      contact_desc: "Have a question? Send us a message and we will get back to you soon.",
+      contact_desc:
+        "Have a question? Send us a message and we will get back to you soon.",
       contact_name: "Your Name",
       contact_email: "Your Email",
       contact_message: "Your Message",
@@ -182,15 +183,16 @@ const resources = {
       contact_error_send: "Failed to send message. Try again later.",
 
       // FOOTER
-      footer_desc: "A digital platform helping farmers with crop advisory, weather updates, and government scheme guidance.",
+      footer_desc:
+        "A digital platform helping farmers with crop advisory, weather updates, and government scheme guidance.",
       footer_links: "Quick Links",
       footer_contact: "Contact",
       footer_email: "Email",
       footer_phone: "Phone",
       footer_address: "Address",
       footer_hours: "Support Hours",
-      footer_rights: "All rights reserved."
-    }
+      footer_rights: "All rights reserved.",
+    },
   },
 
   hi: {
@@ -356,9 +358,15 @@ const resources = {
       state: "राज्य",
       scheme: "योजना",
       details: "विवरण",
-      api_missing: "API key missing. Add VITE_DATA_GOV_KEY in .env",
-      no_data: "No data found. Please check resource IDs.",
-      load_failed: "Failed to load data. Please try again later.",
+      api_missing: "API key नहीं मिला। .env में VITE_DATA_GOV_KEY जोड़ें",
+      no_data: "डेटा नहीं मिला। resource IDs चेक करें।",
+      load_failed: "लोड करने में विफल। बाद में प्रयास करें।",
+
+      // OFFICIAL SCHEMES SECTION
+      official_section_title: "आधिकारिक सरकारी योजना पोर्टल",
+      official_section_desc:
+        "विस्तृत और प्रामाणिक जानकारी के लिए सत्यापित सरकारी वेबसाइट",
+      visit_official: "आधिकारिक वेबसाइट देखें →",
 
       // CONTACT PAGE (✔️ FIXED TRANSLATIONS)
       contact_title: "संपर्क करें",
@@ -373,15 +381,16 @@ const resources = {
       contact_error_send: "संदेश भेजने में विफल। बाद में प्रयास करें।",
 
       // FOOTER
-      footer_desc: "किसानों को फसल सलाह, मौसम अपडेट और सरकारी योजनाओं की जानकारी देने वाला डिजिटल प्लेटफ़ॉर्म।",
+      footer_desc:
+        "किसानों को फसल सलाह, मौसम अपडेट और सरकारी योजनाओं की जानकारी देने वाला डिजिटल प्लेटफ़ॉर्म।",
       footer_links: "त्वरित लिंक",
       footer_contact: "संपर्क",
       footer_email: "ईमेल",
       footer_phone: "फोन",
       footer_address: "पता",
       footer_hours: "समर्थन समय",
-      footer_rights: "सर्वाधिकार सुरक्षित।"
-    }
+      footer_rights: "सर्वाधिकार सुरक्षित।",
+    },
   },
 
   mr: {
@@ -551,9 +560,14 @@ const resources = {
       no_data: "डेटा सापडला नाही. resource IDs तपासा.",
       load_failed: "लोड करण्यात अयशस्वी. नंतर पुन्हा प्रयत्न करा.",
 
-      // CONTACT PAGE (✔️ FIXED TRANSLATIONS)
+      // OFFICIAL SCHEMES SECTION
+      official_section_title: "अधिकृत सरकारी योजना पोर्टल",
+      official_section_desc:
+        "सविस्तर आणि विश्वसनीय माहितीसाठी अधिकृत सरकारी वेबसाइट्स",
+      visit_official: "अधिकृत वेबसाइटला भेट द्या →",
       contact_title: "संपर्क करा",
-      contact_desc: "कोणताही प्रश्न आहे? आम्हाला संदेश पाठवा, आम्ही लवकरच उत्तर देऊ.",
+      contact_desc:
+        "कोणताही प्रश्न आहे? आम्हाला संदेश पाठवा, आम्ही लवकरच उत्तर देऊ.",
       contact_name: "तुमचे नाव",
       contact_email: "तुमचा ईमेल",
       contact_message: "तुमचा संदेश",
@@ -564,16 +578,17 @@ const resources = {
       contact_error_send: "संदेश पाठवण्यात अयशस्वी. नंतर पुन्हा प्रयत्न करा.",
 
       // FOOTER
-      footer_desc: "शेतकऱ्यांना पीक सल्ला, हवामान अपडेट आणि सरकारी योजना मार्गदर्शन देणारे डिजिटल प्लेटफ़ॉर्म.",
+      footer_desc:
+        "शेतकऱ्यांना पीक सल्ला, हवामान अपडेट आणि सरकारी योजना मार्गदर्शन देणारे डिजिटल प्लेटफ़ॉर्म.",
       footer_links: "क्विक लिंक्स",
       footer_contact: "संपर्क",
       footer_email: "ईमेल",
       footer_phone: "फोन",
       footer_address: "पत्ता",
       footer_hours: "सपोर्ट वेळ",
-      footer_rights: "सर्व हक्क राखीव."
-    }
-  }
+      footer_rights: "सर्व हक्क राखीव.",
+    },
+  },
 };
 
 i18n.use(initReactI18next).init({
@@ -581,8 +596,8 @@ i18n.use(initReactI18next).init({
   lng: "en",
   fallbackLng: "en",
   interpolation: {
-    escapeValue: false
-  }
+    escapeValue: false,
+  },
 });
 
 export default i18n;
