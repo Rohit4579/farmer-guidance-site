@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 ========================= */
 import ureaImg from "../assets/urea.jpg";
 import dapImg from "../assets/DAP.jpg";
-import potashImg from "../assets/Potash.jpg";
+import potashImg from "../assets/potash.jpg";
 import insecticideImg from "../assets/insecticide.jpg";
 import fungicideImg from "../assets/fungicide.jpg";
 import micronutrientImg from "../assets/micronutrient.jpg";
