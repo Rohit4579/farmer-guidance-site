@@ -17,14 +17,27 @@ function Weather() {
 
     setLoading(true);
     try {
+      if (!apiKey) {
+        console.error("❌ Weather API Key missing");
+        alert("API key not configured. Check .env file.");
+        setLoading(false);
+        return;
+      }
+
+      console.log("🔄 Fetching weather for:", city);
       const res = await axios.get(
-        `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${city}&days=1`
+        `https://api.weatherapi.com/v1/forecast.json?key=${apiKey}&q=${city}&days=1`,
+        { timeout: 10000 }
       );
 
+      console.log("✅ Weather data fetched:", res.data);
       setWeather(res.data.current);
       setForecast(res.data.forecast.forecastday[0].hour.slice(0, 6));
-    } catch {
-      alert(t("city_not_found"));
+    } catch (error) {
+      console.error("❌ Weather API Error:", error.message);
+      console.error("Status:", error.response?.status);
+      console.error("Response:", error.response?.data);
+      alert(`${t("city_not_found")} - ${error.message}`);
     }
     setLoading(false);
   };

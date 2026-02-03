@@ -27,7 +27,7 @@
   background: linear-gradient(
     to bottom,
     rgba(0, 0, 0, 0.45),
-    rgba(0, 0, 0, 0.75)
+    rgba(0, 0, 0, 0.88)
   );
   z-index: 1;
 }
@@ -49,17 +49,16 @@
 }
 
 /* ===============================
-   TAGLINE / BADGE
+   TAGLINE
 ================================ */
 .tagline {
   background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(6px);
-  padding: 6px 16px;
+  backdrop-filter: blur(8px);
+  padding: 6px 18px;
   border-radius: 999px;
   font-size: 14px;
   font-weight: 500;
-  margin-bottom: 18px;
-  letter-spacing: 0.3px;
+  margin-bottom: 20px;
 }
 
 /* ===============================
@@ -69,18 +68,17 @@
   font-size: clamp(2.2rem, 5vw, 3.4rem);
   font-weight: 800;
   margin-bottom: 16px;
-  line-height: 1.15;
 }
 
 /* ===============================
    DESCRIPTION
 ================================ */
 .landing-overlay p {
-  max-width: 640px;
+  max-width: 680px;
   font-size: 1.05rem;
   line-height: 1.65;
   opacity: 0.95;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 
 /* ===============================
@@ -95,39 +93,32 @@
 }
 
 .hero-btn {
-  padding: 14px 38px;
+  padding: 14px 40px;
   font-size: 15px;
+  border-radius: 12px;
   border: none;
-  border-radius: 10px;
   background: linear-gradient(135deg, #22c55e, #16a34a);
   color: #052e16;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  box-shadow: 0 10px 25px rgba(34, 197, 94, 0.35);
+  transition: all 0.25s ease;
+  box-shadow: 0 12px 30px rgba(34, 197, 94, 0.35);
 }
 
 .hero-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 16px 30px rgba(34, 197, 94, 0.45);
+  box-shadow: 0 18px 36px rgba(34, 197, 94, 0.45);
 }
 
-.hero-btn:active {
-  transform: translateY(0);
-}
-
-/* ===============================
-   SECONDARY / GHOST BUTTON
-================================ */
 .hero-btn.ghost {
   background: transparent;
   color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.75);
   box-shadow: none;
 }
 
 .hero-btn.ghost:hover {
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 /* ===============================
@@ -135,41 +126,88 @@
 ================================ */
 .hero-features {
   display: flex;
-  gap: 28px;
+  gap: 24px;
   flex-wrap: wrap;
   justify-content: center;
   font-size: 14px;
-  opacity: 0.95;
+  margin-bottom: 42px;
 }
 
 .hero-features div {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: rgba(255, 255, 255, 0.12);
-  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.14);
+  padding: 8px 16px;
   border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+
+/* ======================================================
+   🔥 PROFESSIONAL IMAGE SLIDER (UPGRADED)
+====================================================== */
+.image-slider {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  overflow: hidden;
+  padding: 10px 0;
+}
+
+/* soft fade edges */
+.image-slider::before,
+.image-slider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.image-slider::before {
+  left: 0;
+  background: linear-gradient(to right, #000 0%, transparent 100%);
+}
+
+.image-slider::after {
+  right: 0;
+  background: linear-gradient(to left, #000 0%, transparent 100%);
+}
+
+.slider-track {
+  display: flex;
+  gap: 22px;
+  animation: sliderMove 26s linear infinite;
+}
+
+.image-slider:hover .slider-track {
+  animation-play-state: paused;
+}
+
+.slider-track img {
+  width: 300px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: brightness(0.9);
+}
+
+/* depth effect */
+.slider-track img:hover {
+  transform: scale(1.08);
+  filter: brightness(1.05);
 }
 
 /* ===============================
-   SCROLL INDICATOR
+   SLIDER ANIMATION
 ================================ */
-.scroll-hint {
-  margin-top: 44px;
-  font-size: 13px;
-  opacity: 0.7;
-  animation: bounce 1.6s infinite;
-}
-
-/* ===============================
-   ANIMATIONS
-================================ */
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(0);
+@keyframes sliderMove {
+  0% {
+    transform: translateX(0);
   }
-  50% {
-    transform: translateY(6px);
+  100% {
+    transform: translateX(-50%);
   }
 }
 
@@ -185,7 +223,29 @@
     font-size: 0.95rem;
   }
 
-  .hero-features {
-    gap: 14px;
+  .slider-track img {
+    width: 240px;
+    height: 150px;
+  }
+}
+
+/* ===============================
+   MOBILE SCROLL FIX (CRITICAL)
+================================ */
+@media (max-width: 768px) {
+  .landing {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .landing-overlay {
+    position: relative;
+    justify-content: flex-start;
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+
+  .image-slider {
+    margin-bottom: 40px;
   }
 }

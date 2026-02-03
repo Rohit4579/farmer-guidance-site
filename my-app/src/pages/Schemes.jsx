@@ -11,6 +11,16 @@ import {
 import { useTranslation } from "react-i18next";
 import "./Schemes.css";
 
+// ================= SCHEME IMAGES =================
+const base = import.meta.env.BASE_URL;
+const schemeImages = {
+  "PMAY-U Physical Progress": `${base}pmay.png`,
+  "PMAY-U Financial Assistance": `${base}pmay.png`,
+  "MSP Crops": `${base}pmfby.png`,
+  "PM-KISAN": `${base}pmkisan.png`,
+  default: `${base}schemes.jpg`,
+};
+
 const translations = {
   en: {
     schemes_title: "Government Schemes",
@@ -130,8 +140,6 @@ const translations = {
   },
 };
 
-const base = import.meta.env.BASE_URL;
-
 const officialSchemes = [
   {
     name: "Pradhan Mantri Awas Yojana – Urban",
@@ -235,38 +243,68 @@ function Schemes() {
 
       if (!API_KEY) {
         setError(t("api_missing"));
+        console.error("❌ Data.gov API Key missing");
         setLoading(false);
         return;
       }
 
-      const results = await Promise.all(
+      console.log("🔄 Fetching schemes from Data.gov.in...");
+      const results = await Promise.allSettled(
         datasets.map(async (ds) => {
-          const res = await axios.get(
-            `https://api.data.gov.in/resource/${ds.resourceId}`,
-            {
-              params: {
-                "api-key": API_KEY,
-                format: "json",
-                limit: 50,
+          console.log(`🔄 Fetching: ${ds.name}...`);
+          try {
+            const res = await axios.get(
+              `https://api.data.gov.in/resource/${ds.resourceId}`,
+              {
+                params: {
+                  "api-key": API_KEY,
+                  format: "json",
+                  limit: 50,
+                  offset: 0,
+                },
+                timeout: 30000, // Increased to 30 seconds
+                headers: {
+                  "Accept": "application/json",
+                },
               },
-            },
-          );
+            );
 
-          const records = res.data.records || [];
-          return records.map(ds.mapper);
+            const records = Array.isArray(res.data.records) ? res.data.records : [];
+            console.log(`✅ ${ds.name}: Loaded ${records.length} records`);
+            return records.map(ds.mapper);
+          } catch (err) {
+            console.error(`❌ ${ds.name} failed:`, err.message);
+            throw err;
+          }
         }),
       );
 
-      const merged = results.flat();
-      setSchemes(merged);
+      // Handle settled promises
+      const successResults = results
+        .filter((result) => result.status === "fulfilled")
+        .map((result) => result.value)
+        .flat();
 
-      if (merged.length === 0) {
+      const failedAPIs = results
+        .filter((result) => result.status === "rejected")
+        .map((result, idx) => datasets[idx].name);
+
+      if (failedAPIs.length > 0) {
+        console.warn(`⚠️ Failed to fetch: ${failedAPIs.join(", ")}`);
+      }
+
+      setSchemes(successResults);
+
+      if (successResults.length === 0) {
         setError(t("no_data"));
+        console.error("❌ No data fetched from any API");
+      } else {
+        console.log(`✅ Total schemes loaded: ${successResults.length} from ${results.length - failedAPIs.length} sources`);
       }
 
       setAnimateCharts(true);
     } catch (err) {
-      console.error(err);
+      console.error("❌ Critical error in fetchSchemes:", err.message);
       setError(t("load_failed"));
     } finally {
       setLoading(false);
@@ -402,18 +440,26 @@ function Schemes() {
         {!loading &&
           paged.map((scheme, index) => (
             <div className="scheme-card" key={index}>
-              <h3>{scheme.scheme}</h3>
-              <ul className="details-list">
-                {scheme.details.slice(0, 4).map((d, i) => (
-                  <li key={i}>{d}</li>
-                ))}
-              </ul>
-              <button
-                className="scheme-btn"
-                onClick={() => setOpenCard(scheme)}
-              >
-                {t("view_details")}
-              </button>
+              <img 
+                src={schemeImages[scheme.scheme] || schemeImages["default"]} 
+                alt={scheme.scheme}
+                className="scheme-img"
+              />
+              <div className="scheme-content">
+                <h3>{scheme.scheme}</h3>
+                {scheme.state !== "N/A" && <p className="scheme-state">📍 {scheme.state}</p>}
+                <ul className="details-list">
+                  {scheme.details.slice(0, 4).map((d, i) => (
+                    <li key={i}>{d}</li>
+                  ))}
+                </ul>
+                <button
+                  className="scheme-btn"
+                  onClick={() => setOpenCard(scheme)}
+                >
+                  {t("view_details")}
+                </button>
+              </div>
             </div>
           ))}
       </div>
